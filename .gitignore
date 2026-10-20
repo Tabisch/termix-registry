@@ -1,0 +1,11 @@
+node_modules
+*.log
+.env
+/index.json
+
+# Editors and OS
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
