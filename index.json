@@ -1,0 +1,308 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Termix-SSH/Termix-Registry/main/registry-index-schema.json",
+  "registry": "tabisch",
+  "name": "Tabisch",
+  "apiVersion": 1,
+  "publicKey": "E9iy6DxQjKqRAhaPgxr+K4RZDyqcxDvSuHF+i5WoM3M=",
+  "updatedAt": "2026-10-20T20:32:21.405Z",
+  "plugins": [
+    {
+      "id": "netbox-sync",
+      "name": "NetBox Sync",
+      "description": "Keep Termix hosts in sync with the devices, virtual machines and IP addresses in NetBox, filtered by tags.",
+      "author": "tabisch",
+      "category": "Infrastructure",
+      "repository": "https://github.com/tabisch/termix-netbox-import",
+      "icon": "Network",
+      "features": [
+        "Import NetBox devices, virtual machines and IP addresses as hosts",
+        "Pick what to sync by NetBox tags, match any or all of them",
+        "Exclude tags and filter by status",
+        "Preview changes before a sync",
+        "Sync on a schedule, update changed hosts and tag, keep or delete removed ones",
+        "Remove old entries automatically after a grace period",
+        "Folders from site, role, tenant, platform or cluster",
+        "Assign credentials to hosts with NetBox tags, like dashlane:<id> or termix:localsshkey"
+      ],
+      "docs": "https://github.com/tabisch/termix-netbox-import/tree/main/docs",
+      "versions": [
+        {
+          "version": "1.6.2",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.6.2/netbox-sync-1.6.2.tmxplug",
+          "sha256": "64fbd2b1fd878ff66e5c463e32297bff77b50e4ec748ce4e67fcf6ba2949c7bd",
+          "signature": "uoZIZPJ0ZHGZ+6ntTisJUzGKXTy7RlXgxeIsbgNc9XHuY5NJCatbK7TDvlDOCFUWMAu1oRi/zjkAReKgmpd1AQ==",
+          "size": 67281,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.6.2",
+          "notes": "### Fixed\n\n- Saving settings that Termix refused showed only \"Something went wrong.\", for example when the SSH key under New hosts had been deleted. The message now names each setting to fix and why, like \"SSH key: This SSH key doesn't exist any more\"\n",
+          "publishedAt": "2026-10-18T15:35:41.000Z"
+        },
+        {
+          "version": "1.6.1",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.6.1/netbox-sync-1.6.1.tmxplug",
+          "sha256": "72f3505fa21a368e8d77735bb4034914ad74f48d71d6c13c27e1c5e7b3372bdb",
+          "signature": "QcJ0wmDQLp0FvRAEMIEN3rSdRQoLYQhUEt6wA0/T5E02jIGjxpNPx+Rs/2R0WSdiDI2BdPA8hSW8L9XqtMA/AQ==",
+          "size": 66807,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.6.1",
+          "notes": "### Fixed\n\n- With Password login when no credential matches on, a new host whose SSH key under New hosts was deleted now gets password authentication with an empty username and password, instead of being skipped with \"the SSH key picked under New hosts doesn't exist any more\"\n",
+          "publishedAt": "2026-10-18T15:17:24.000Z"
+        },
+        {
+          "version": "1.6.0",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.6.0/netbox-sync-1.6.0.tmxplug",
+          "sha256": "dc3290a7b66d2faa4debfbc2dc323e98650fcc6442ae89c6317f2c8a33ed2334",
+          "signature": "k3XTuOto9wgWG4FqvMO6vsTjFIxDxMdzJm3mmdNOZkYaY4ibokz6z+UJvbPNp0IFsIBP39dBgwwacLvZvbakCA==",
+          "size": 66615,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.6.0",
+          "notes": "### Changed\n\n- A credential tag that matches none of your credentials, like `termix:localsshkey` for a user who has no such key yet, now gives the host password authentication with an empty username and password instead of an error. A host already on password authentication keeps what was typed in, and adding the credential later switches the host to it. Turn off Password login when no credential matches to get the old behavior: an error in the sync result, and the host keeps its authentication\n",
+          "publishedAt": "2026-10-18T14:15:51.000Z"
+        },
+        {
+          "version": "1.5.0",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.5.0/netbox-sync-1.5.0.tmxplug",
+          "sha256": "1505fe63f188b550d109b13c8b82ad6f88057db086ed04f82736a32aea6695bb",
+          "signature": "8VMzXAC3APYGalZb9jz4ImpfG8bNkTaOWwcUBscJvb3W6e6iJ/0okbapXvIAoG6qsTS3E6r9g7eDX35LS2R1BQ==",
+          "size": 64992,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.5.0",
+          "notes": "### Added\n\n- `termix:` credential tags: a NetBox tag like `termix:localsshkey` gives the host the user's own Termix credential tagged `termix:localsshkey`, so every user connects with their own key from the same NetBox tag. Credential tag prefixes is now a list, `dashlane:` and `termix:` by default. Settings that kept the old default get `termix:` too\n",
+          "publishedAt": "2026-10-18T13:45:28.000Z"
+        },
+        {
+          "version": "1.4.0",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.4.0/netbox-sync-1.4.0.tmxplug",
+          "sha256": "48c56ca9f99f1d0724de8e1503782a4cf88fd248546434b2e9d331acb87585a2",
+          "signature": "Y8O+0v1CfhAx/Qs1fqYpbpzNUBYxolFFrGJTwx/7zmXv+BuSo13XadUIuXlmh2dNQkZPO5DZCclPMYHs4NPVAQ==",
+          "size": 62974,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.4.0",
+          "notes": "### Added\n\n- Credentials from NetBox tags: a NetBox tag that starts with Credential tag prefix (`dashlane:` by default) gives the host the Termix credential with the same tag, on new and existing hosts. Pairs with the Dashlane plugin, which tags each imported login `dashlane:<Dashlane id>`\n",
+          "publishedAt": "2026-10-18T13:09:04.000Z"
+        },
+        {
+          "version": "1.2.1",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.2.1/netbox-sync-1.2.1.tmxplug",
+          "sha256": "9af57c0edd7d03d06d07ab2defa5abec7bbb8f36059aa48c42a1347e799eebd2",
+          "signature": "hE+sjrxjWUQs79+BSu9gUj3uEQiQgqRrkQbE4JMNFHjKvN+09mimjCyFlthVnSKTIAgusbxnoJJLJrKGsM6wDA==",
+          "size": 55132,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.2.1",
+          "notes": "### Fixed\n\n- The message after Sync now also shows how many hosts were removed and how many are missing from NetBox\n",
+          "publishedAt": "2026-10-17T21:44:04.000Z"
+        },
+        {
+          "version": "1.2.0",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.2.0/netbox-sync-1.2.0.tmxplug",
+          "sha256": "bd26b71b5dd1c7470ad0182c8fb83abfb0674751bc598658dc9e356994d6ca99",
+          "signature": "4fYac3dejsv0oUYg2FTD7PX8ZDXYIIPwFO96O5//vY/vY6u+XpcfbX4mYDlr6ySboQX3PU7v9NMD+JZFLW47Dw==",
+          "size": 55021,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.2.0",
+          "notes": "### Added\n\n- Remove old entries automatically: a host that has been gone from NetBox, or out of the filter, for a set number of days is deleted by the next sync. Until then it is kept or tagged `netbox-missing`\n",
+          "publishedAt": "2026-10-17T21:31:41.000Z"
+        },
+        {
+          "version": "1.1.0",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.1.0/netbox-sync-1.1.0.tmxplug",
+          "sha256": "45cf30af25a15f6042b926ad3fde787527cb513f80ae2a9979e0b18bdb16270e",
+          "signature": "tmQoVc1g2HYO5XAvURo9zfI5k20aoswUmJsFjTCJkvk0OVSQL4YOLtL/ZaE6QiNeocvMi9/OBAcI1AcayL1XBQ==",
+          "size": 53593,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.1.0",
+          "notes": "### Added\n\n- Sync IPAM IP addresses as hosts, filtered by the same tags and statuses. A host is named after the address's DNS name, then the device or VM it is assigned to, then the address. Addresses that are already a synced device's or VM's primary IP are skipped\n\n### Fixed\n\n- Tags can be given by their NetBox name as well as their slug\n- A tag NetBox doesn't have is named in the error instead of \"NetBox answered with an error\"\n- NetBox's own error message is shown when it refuses a request\n",
+          "publishedAt": "2026-10-17T21:21:47.000Z"
+        },
+        {
+          "version": "1.0.0",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v1.0.0/netbox-sync-1.0.0.tmxplug",
+          "sha256": "5e9738ba1102837d499af6fee883e10742ba29f5a1543516b35f3c0a74b27067",
+          "signature": "bL7fwgrLYf8Jf42G76L2sFgLF3l+GCf1erGrKH5ZimLsVhGllgAlQJfAtnlyb3N8U2Zf+Ogb6tGV8zb7EOCXAw==",
+          "size": 50298,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v1.0.0",
+          "notes": "### Added\n\n- Sync NetBox devices and virtual machines into Termix hosts\n- Filter by tags (any or all), excluded tags and status\n- Preview a sync before running it\n- Sync by hand or automatically on a schedule\n- Keep, tag or delete hosts that leave NetBox\n- Folders from site, role, tenant, platform or cluster\n- SSH port and username from NetBox custom fields\n- Link existing hosts with the same address\n",
+          "publishedAt": "2026-10-17T21:07:29.000Z"
+        }
+      ]
+    },
+    {
+      "id": "dashlane-secrets",
+      "name": "Dashlane",
+      "description": "Import and sync logins from Dashlane collections into Termix credentials.",
+      "author": "Tabisch",
+      "category": "Access & Security",
+      "repository": "https://github.com/Tabisch/termix-dashlane-secrets",
+      "icon": "KeyRound",
+      "features": [
+        "Connect a Dashlane account with a service device key",
+        "Pick which Dashlane collections to import",
+        "Logins become Termix password credentials, filed in a folder per collection",
+        "Keeps them in sync on a schedule, or when you press Sync now",
+        "Removes credentials whose login left the chosen collections, if you want",
+        "Or keeps passwords in Dashlane: credentials hold a dashlane:// reference, resolved when a host connects"
+      ],
+      "docs": "https://github.com/Tabisch/termix-dashlane-secrets/tree/main/docs",
+      "versions": [
+        {
+          "version": "1.2.1",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-dashlane-secrets/releases/download/v1.2.1/dashlane-secrets-1.2.1.tmxplug",
+          "sha256": "d5bc294dbf03f00614d60a7ba9f5d7fb811788b45a0344084119bf1c2d7b42d8",
+          "signature": "5EYIfY76AlSYIFje/JHPgGQ5B7I0H4t7KR2cBoCHHYG6QaACt8EWutfJZ8oZKOHoDYYAwHv+KB67R7MMQYEWDg==",
+          "size": 362442,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "network:outbound",
+            "auth:provide",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-dashlane-secrets/releases/tag/v1.2.1",
+          "notes": "### Fixed\n\n- The plugin stopped on start with \"cannot register secret scheme \"dashlane\": it is not listed in contributes.auth.secretSchemes\". The manifest now declares the `dashlane` scheme\n",
+          "publishedAt": "2026-10-18T14:55:55.000Z"
+        },
+        {
+          "version": "1.1.0",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-dashlane-secrets/releases/download/v1.1.0/dashlane-secrets-1.1.0.tmxplug",
+          "sha256": "c4debd5f47c4825f918504a5be56188b62e7f3d6b1100f64651bd751ed357987",
+          "signature": "HVy4eFgOCGf1PEY09Krh4+MkrUADpbsLlnydOHZOjTpQhOM/Dps8YoRASe4HKeFw/Sul7pH/sr509w8PDkX2Cw==",
+          "size": 359203,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-dashlane-secrets/releases/tag/v1.1.0",
+          "notes": "### Added\n\n- Every imported credential is tagged `dashlane:<id>` with its Dashlane id, which stays the same across syncs and when a credential is made again. The tab shows it under each credential. Credentials imported before get the tag on the next sync\n",
+          "publishedAt": "2026-10-18T13:08:49.000Z"
+        },
+        {
+          "version": "1.0.0",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-dashlane-secrets/releases/download/v1.0.0/dashlane-secrets-1.0.0.tmxplug",
+          "sha256": "97778a805204d44b8c106c7789d5687fa1fd5126e1932c2c9f6e1e3b43dcd884",
+          "signature": "Nsa6PhDLp5Ad5nX4qKzzsgYCM2fs4oH4Les66hVsG0J16rKOWdzmBTJdOd8O0OJ8blaSRGziFpgtbHMcAuY1Cw==",
+          "size": 358618,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-dashlane-secrets/releases/tag/v1.0.0",
+          "notes": "### Added\n\n- Connect a Dashlane account with a service device key from `dcli devices register`\n- Pick which Dashlane collections to import\n- Logins in those collections become Termix password credentials, in a folder per collection and tagged `dashlane`\n- Sync on a schedule an admin sets, or with Sync now\n- Changed logins are updated, and logins that leave the collections can be deleted from Termix\n",
+          "publishedAt": "2026-10-18T12:28:38.000Z"
+        }
+      ]
+    }
+  ]
+}
