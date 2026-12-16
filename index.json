@@ -4,7 +4,7 @@
   "name": "Tabisch",
   "apiVersion": 1,
   "publicKey": "E9iy6DxQjKqRAhaPgxr+K4RZDyqcxDvSuHF+i5WoM3M=",
-  "updatedAt": "2026-12-16T23:00:23.949Z",
+  "updatedAt": "2026-12-16T23:29:27.939Z",
   "plugins": [
     {
       "id": "netbox-sync",
@@ -26,6 +26,28 @@
       ],
       "docs": "https://github.com/tabisch/termix-netbox-import/tree/main/docs",
       "versions": [
+        {
+          "version": "2.0.0",
+          "api": "2",
+          "url": "https://github.com/Tabisch/termix-netbox-import/releases/download/v2.0.0/netbox-sync-2.0.0.tmxplug",
+          "sha256": "9af7d37d237792e3ab435b05e0f2d3c8f492d2c054e0d2e38ba9dc469821b896",
+          "signature": "UVW/tzbuT1eymRrxIzy0HJMS8k6lirswcG2NVRp2B0ZVQPk2DQvlh0OcbdWetEIEMpoDVSUWilNxvPiKJsU/BQ==",
+          "size": 77017,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "hosts:read",
+            "hosts:write",
+            "credentials:use",
+            "network:outbound",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-netbox-import/releases/tag/v2.0.0",
+          "notes": "### Changed\n\n- Moved to Termix plugin API 2: the backend runs in its own process and the tab in a sandboxed frame. Needs Termix 26.11.2 or newer; older Termix servers keep 1.6.2\n",
+          "publishedAt": "2026-12-16T23:26:03.000Z"
+        },
         {
           "version": "1.6.2",
           "api": "1",
@@ -244,6 +266,27 @@
       ],
       "docs": "https://github.com/Tabisch/termix-dashlane-secrets/tree/main/docs",
       "versions": [
+        {
+          "version": "2.0.0",
+          "api": "2",
+          "url": "https://github.com/Tabisch/termix-dashlane-secrets/releases/download/v2.0.0/dashlane-secrets-2.0.0.tmxplug",
+          "sha256": "dbfd33e8cd34dfc776725f3d241fda9245b978b4f574fa168ab2523daaa98a34",
+          "signature": "KRm6waT+xZM/7gxT3rayNb1veVEfWu/hmCCvF29k+5zJ02h8KHs96SdBCm/TLNKVspUNoQO5N3OXdg3hRBRdDw==",
+          "size": 374948,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "network:outbound",
+            "network:sockets",
+            "auth:provide",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-dashlane-secrets/releases/tag/v2.0.0",
+          "notes": "### Changed\n\n- Moved to Termix plugin API 2: the backend runs in its own process and the tab in a sandboxed frame. Needs Termix 26.11.2 or newer; older Termix servers keep 1.2.3\n",
+          "publishedAt": "2026-12-16T23:23:52.000Z"
+        },
         {
           "version": "1.2.3",
           "api": "1",
