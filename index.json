@@ -4,7 +4,7 @@
   "name": "Tabisch",
   "apiVersion": 1,
   "publicKey": "E9iy6DxQjKqRAhaPgxr+K4RZDyqcxDvSuHF+i5WoM3M=",
-  "updatedAt": "2026-12-16T22:42:12.557Z",
+  "updatedAt": "2026-12-16T23:00:23.949Z",
   "plugins": [
     {
       "id": "netbox-sync",
@@ -244,6 +244,27 @@
       ],
       "docs": "https://github.com/Tabisch/termix-dashlane-secrets/tree/main/docs",
       "versions": [
+        {
+          "version": "1.2.3",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-dashlane-secrets/releases/download/v1.2.3/dashlane-secrets-1.2.3.tmxplug",
+          "sha256": "e5f2430115d29d0587533031617d629388418aaa0633546cfeb36887b0b2d1b4",
+          "signature": "X/TTTJfneRYP/IJ/fV/x+zBvoLCqiRnGRu6SZDp3W7D5IWigNl6WAr2kUNCJGUepFqiuYpmVxhgRzrrV915cAw==",
+          "size": 374809,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "network:outbound",
+            "network:sockets",
+            "auth:provide",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-dashlane-secrets/releases/tag/v1.2.3",
+          "notes": "### Fixed\n\n- Dashlane's Cloudflare answered every request from the plugin with \"Attention Required!\", because it blocks Node's built-in fetch, which Termix's `ctx.fetch` uses. Requests to `api.dashlane.com` now go through Node's `https` module, like the Dashlane CLI's do. The plugin asks for the `network:sockets` capability for this and only ever reaches `api.dashlane.com` with it\n- After Dashlane's firewall (Cloudflare) blocked a request, every host connection and every host metrics sample asked Dashlane again, a few times a minute, which kept the block in place. The plugin now stops asking Dashlane for 5 minutes after a block, doubling up to an hour while blocks go on, and the error says until when. A request that reaches Dashlane ends the wait\n",
+          "publishedAt": "2026-12-16T22:59:10.000Z"
+        },
         {
           "version": "1.2.2",
           "api": "1",
