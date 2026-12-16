@@ -4,7 +4,7 @@
   "name": "Tabisch",
   "apiVersion": 1,
   "publicKey": "E9iy6DxQjKqRAhaPgxr+K4RZDyqcxDvSuHF+i5WoM3M=",
-  "updatedAt": "2026-10-20T20:32:21.405Z",
+  "updatedAt": "2026-12-16T22:42:12.557Z",
   "plugins": [
     {
       "id": "netbox-sync",
@@ -244,6 +244,26 @@
       ],
       "docs": "https://github.com/Tabisch/termix-dashlane-secrets/tree/main/docs",
       "versions": [
+        {
+          "version": "1.2.2",
+          "api": "1",
+          "url": "https://github.com/Tabisch/termix-dashlane-secrets/releases/download/v1.2.2/dashlane-secrets-1.2.2.tmxplug",
+          "sha256": "df36a5ab849fc056fea363768e462b07c9ab82791489d8985d9cf4665a1a2231",
+          "signature": "0VMho9CP2k0WVno4FyCFIG2dYXzKrEZTqQOd9NN1dsm9OEUXyBBPfntdIVL/EiLpaVc837BuMYOuTctfKnfWAw==",
+          "size": 364501,
+          "capabilities": [
+            "db:own",
+            "secrets:own",
+            "network:outbound",
+            "auth:provide",
+            "network:serve",
+            "ui:surface",
+            "users:impersonate"
+          ],
+          "releaseNotesUrl": "https://github.com/Tabisch/termix-dashlane-secrets/releases/tag/v1.2.2",
+          "notes": "### Fixed\n\n- Connecting or syncing failed with \"Dashlane answered 403 with a body that is not JSON\". Requests now carry the Dashlane CLI's client headers (`dashlane-client-agent` and its user agent), which Dashlane's gateway expects from requests signed with a CLI device key\n- When something other than Dashlane's API answers, such as Dashlane's firewall or a proxy in your network, the error now says who answered and what the page says, instead of only \"not JSON\"\n",
+          "publishedAt": "2026-12-16T22:41:11.000Z"
+        },
         {
           "version": "1.2.1",
           "api": "1",
